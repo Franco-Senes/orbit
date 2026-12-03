@@ -2,6 +2,14 @@ import subprocess
 import os
 from waydotool.window import Window
 
+# tools for ai divided in 3 sections
+# see
+# stuff like screenshots and everything it needs to see
+# know
+# stuff like the time zone system specs etc
+# touch 
+# do actions like open windows click on windows etc.-
+# see
 # tool screenshot
 def screenshot():
     output = os.path.abspath("assets/screenshots/input.png")
@@ -15,8 +23,11 @@ def screenshot():
     print("saved")
     return output
 
-if __name__ == "__main__":
-    screenshot()
+#Example use
+#if __name__ == "__main__":
+#    screenshot()
+
+# know
 
 # available windows
 def avlwindows():
@@ -31,6 +42,13 @@ def avlwindows():
         for window in windows
     ]
 
+
 #if __name__ == "__main__":
 #    for window in avlwindows():
 #        print(window)
+
+# touch
+
+
+
+
