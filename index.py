@@ -1,54 +1,46 @@
-import subprocess
+# made by franco(senes.dev)
 import os
-from waydotool.window import Window
+from dotenv import load_dotenv
 
-# tools for ai divided in 3 sections
-# see
-# stuff like screenshots and everything it needs to see
-# know
-# stuff like the time zone system specs etc
-# touch 
-# do actions like open windows click on windows etc.-
-# see
-# tool screenshot
-def screenshot():
-    output = os.path.abspath("assets/screenshots/input.png")
+# plan remake
+# instead of creating 50 tools for the ai to use we are going to create a mini claude code
+# for controling seeing,knowing and touching. it will get a folder called workspace for executing and creating code.
+# so yeah idk if it will be easier or harder but it will make it work on every operating system and not only on my solus linux.
 
-    result = subprocess.run(
-        ["spectacle", "-b", "-n", "-o", output],
-        capture_output=True,
-        text=True
-    )
+load_dotenv()
 
-    print("saved")
-    return output
+prompt = """
+Hello World!
+"""
+apikey = os.getenv('apikey')
 
-#Example use
-#if __name__ == "__main__":
-#    screenshot()
+print(apikey)
 
-# know
+def read():
+    #todo
+    pass
 
-# available windows
-def avlwindows():
-    windows = Window.search("")
-
-    return [
-        {
-            "id": window.id,
-            "title": window.title,
-            "active": window.active
-        }
-        for window in windows
-    ]
-
-
-#if __name__ == "__main__":
-#    for window in avlwindows():
-#        print(window)
-
-# touch
-
+def write():
+    #todo
+    pass
+def edit():
+    #todo
+    pass
+def bash():
+    #todo
+    pass
+def glob():
+    #todo
+    pass
+def grep():
+    #todo
+    pass
+def agent():
+    #todo
+    pass
+def userquestion():
+    #todo
+    pass
 
 
 
