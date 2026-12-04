@@ -2,7 +2,7 @@
 import os
 from openrouter import OpenRouter
 from dotenv import load_dotenv
-
+from pathlib import Path
 # plan remake
 # instead of creating 50 tools for the ai to use we are going to create a mini claude code
 # for controling seeing,knowing and touching. it will get a folder called workspace for executing and creating code.
@@ -34,13 +34,22 @@ def ask(message):
 
     return response.choices[0].message.content
 
-print(ask("what is doritos"))
-print(ask("i want doritos"))
+# print(ask("i want doritos"))
 
 # ai tools
-def read():
-    #todo
-    pass
+def read(file_path, start_line=1, end_line=None, max_lines=2000):
+    # main func
+    try:
+        print("[+] func read - reading", file_path)
+        content = Path(file_path).read_text(encoding="utf-8") # content inside the file
+        return content
+    except Exception as e:
+        print("[-] func read - error", e)
+        return e
+
+
+
+print(read("examples/dummy.htm"))
 
 def write():
     #todo
