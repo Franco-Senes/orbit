@@ -42,14 +42,43 @@ def read(file_path, start_line=1, end_line=None, max_lines=2000):
     try:
         print("[+] func read - reading", file_path)
         content = Path(file_path).read_text(encoding="utf-8") # content inside the file
-        return content
+        lines = content.splitlines() 
+        tot_lines = len(lines)
+        start_line = max(1, start_line)
+        # check if start_line is past tot_lines
+        if tot_lines and start_line > tot_lines:
+            raise ValueError(f"the start line is past the end of the total lines.")
+        # auto fill endline
+        if end_line is None or end_line > tot_lines:
+            end_line = tot_lines
+        
+        end_line = min(end_line, start_line + max_lines - 1)
+
+        selected = lines[start_line - 1:end_line]
+
+        result = {
+            "success": True,
+            "data": {
+                "file_path": str(file_path),
+                "content": "\n".join(selected),
+                "total_lines": tot_lines,
+                "start_line": start_line,
+                "end_line": end_line,
+                "truncated": end_line < tot_lines,
+            },
+            "error": None,
+        }
+        return result
     except Exception as e:
-        print("[-] func read - error", e)
+        result = {
+            "success": None,
+            "data": None,
+            "error": e,
+        }
         return e
 
 
-
-print(read("examples/dummy.htm"))
+print(read("examples/text.txt"))
 
 def write():
     #todo
